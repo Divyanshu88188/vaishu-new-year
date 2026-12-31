@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8eb">
+<title>Vaishu — New Year 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f9e8eb,#fff5ec 55%,#f5e4ea);font-family:'DM Sans',sans-serif;color:#493b42}
+#app{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:16px}
+.page{width:min(760px,100%);min-height:calc(100svh - 32px);padding:clamp(20px,4vw,42px);border:1px solid #fff;border-radius:28px;background:#ffffffc7;box-shadow:0 24px 70px #9e68731c;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:show .55s ease both}
+.page.active{display:flex}
+
+@keyframes show{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+
+h1,h2{font-family:'Playfair Display',serif;margin:10px 0;color:#493b42}
+h1{font-size:clamp(2.5rem,8vw,4.5rem)}
+h2{font-size:clamp(1.9rem,6vw,3rem)}
+p{line-height:1.75;color:#765f68;max-width:560px}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#b85f78;font-weight:700}
+
+.art{width:min(560px,100%);max-height:58vh;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 12px 35px #7e58641c;margin:15px 0}
+.hero{width:min(310px,76vw);max-height:45vh;object-fit:cover;border:8px solid white;border-bottom-width:22px;border-radius:6px;transform:rotate(-2deg)}
+
+.btn{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(135deg,#d98299,#b85f78);color:#fff;font:inherit;cursor:pointer;margin:8px}
+.btn.alt{background:#fff;color:#b85f78;border:1px solid #edcbd4}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+
+audio{width:min(420px,100%);margin:10px 0}
+
+@media(max-width:520px){
+.page{min-height:calc(100svh - 20px);padding:20px 14px}
+#app{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="p1">
+
+<div class="eyebrow">A little New Year surprise</div>
+
+<h1>Vaishu</h1>
+<h2>Happy New Year 2027 ✨</h2>
+
+<img class="art hero"
+id="welcomeImg"
+alt="Welcome photo"
+src="assets/welcome.jpeg">
+
+<p>एक छोटी-सी यादों भरी New Year surprise ❤️</p>
+
+<audio id="song" controls preload="metadata"
+src="assets/welcome-song.mp3"></audio>
+
+<button class="btn" onclick="go(2)">Let's Begin →</button>
+
+</section>
+
+
+<!-- PAGE 2: NEW YEAR WISH -->
+<section class="page" id="p2">
+
+<div class="eyebrow">01 · New Year Wish</div>
+
+<h2>Happy New Year! 🌷</h2>
+
+<img class="art"
+id="wishImg"
+alt="New Year wish page JPG"
+src="assets/new-year-message.jpeg">
+
+<button class="btn" onclick="go(3)">Next →</button>
+
+</section>
+
+
+<!-- PAGE 3: CHAT MEMORY -->
+<section class="page" id="p3">
+
+<div class="eyebrow">02 · A little memory</div>
+
+<h2>क्या तुम्हें ये याद है क्या?</h2>
+
+<img class="art"
+id="chatImg"
+alt="Chat screenshot JPG"
+src="assets/chat-memory.jpeg">
+
+<button class="btn" onclick="go(4)">Continue →</button>
+
+</section>
+
+
+<!-- PAGE 4: EMOTIONAL MESSAGE -->
+<section class="page" id="p4">
+
+<div class="eyebrow">03 · From my heart</div>
+
+<h2>Emotional Message ❤️</h2>
+
+<img class="art"
+id="emotionalImg"
+alt="Emotional message page JPG"
+src="assets/emotional-letter.jpeg">
+
+<audio id="emotionalSong" controls preload="metadata"
+src="assets/emotional-song.mp3"></audio>
+
+<button class="btn" onclick="go(5)">One last question →</button>
+
+</section>
+
+
+<!-- PAGE 5: YES / NO -->
+<section class="page" id="p5">
+
+<div class="eyebrow">04 · Your choice</div>
+
+<h2>एक आखिरी सवाल…</h2>
+
+<p style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5vw,2.2rem);color:#b85f78">
+क्या तुम मेरे साथ आगे भी Continue करना चाहोगी?
+</p>
+
+<div class="controls">
+
+<button class="btn" onclick="go(6)">YES ❤️</button>
+
+<button class="btn alt" onclick="go(7)">NO</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 6: YES -->
+<section class="page" id="p6">
+
+<div class="eyebrow">A little request</div>
+
+<h2>Thank You! 🥹❤️</h2>
+
+<p>मुझे एक Voice Note भेजना जिसमें तुम बोलो:</p>
+
+<h2 style="color:#b85f78">
+“I Love You Divyanshu ❤️ Happy New Year!”
+</h2>
+
+</section>
+
+
+<!-- PAGE 7: NO -->
+<section class="page" id="p7">
+
+<h2>Thank You ❤️</h2>
+
+<h2 style="color:#b85f78">
+And Take Care 🥀
+</h2>
+
+</section>
+
+</div>
+
+
+<script>
+
+let current = 1;
+
+function go(n){
+
+document.getElementById('p'+current).classList.remove('active');
+
+current = n;
+
+document.getElementById('p'+n).classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
